@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://djmina4j64f2c"]
+
+[ext_resource type="Script" uid="uid://cmcq40gbtq020" path="res://Escenas/Plataformero/Enemigos/malakor.gd" id="1_script"]
+[ext_resource type="SpriteFrames" uid="uid://bh6ov8mdy8rcv" path="res://Escenas/Combate/Malakor/malakor_combate_frames.tres" id="3_frames_combate"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cuerpo"]
+size = Vector2(16, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_inicio"]
+size = Vector2(288, 196)
+
+[node name="Malakor" type="CharacterBody2D" unique_id=1857905755 node_paths=PackedStringArray("rotador", "anim", "zona_inicio_combate")]
+collision_layer = 128
+collision_mask = 3
+script = ExtResource("1_script")
+rotador = NodePath("Rotador")
+anim = NodePath("Rotador/AnimatedSprite2D")
+zona_inicio_combate = NodePath("ZonaInicioCombate")
+frames_combate = ExtResource("3_frames_combate")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2137907691]
+shape = SubResource("RectangleShape2D_cuerpo")
+
+[node name="Rotador" type="Node2D" parent="." unique_id=1135628537]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Rotador" unique_id=1358463543]
+texture_filter = 1
+position = Vector2(0, 14.5)
+scale = Vector2(1.535, 1.535)
+sprite_frames = ExtResource("3_frames_combate")
+animation = &"Idle"
+offset = Vector2(0, -47.5)
+
+[node name="ZonaInicioCombate" type="Area2D" parent="." unique_id=1863338544]
+collision_layer = 0
+collision_mask = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaInicioCombate" unique_id=1579910958]
+position = Vector2(-80, -78)
+shape = SubResource("RectangleShape2D_inicio")
+debug_color = Color(1, 0, 0, 0.15)

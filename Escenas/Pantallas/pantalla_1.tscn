@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://gxdiudbnv4he" path="res://Escenas/Plataformero/Trampas/placa.tscn" id="4_7lbti"]
 [ext_resource type="PackedScene" uid="uid://ca2xcwbc3pjbe" path="res://Escenas/Plataformero/salida.tscn" id="6_7lbti"]
 [ext_resource type="PackedScene" uid="uid://cr6cugkv1c6r" path="res://Escenas/Plataformero/Interactivos/ParedRompible/paredRompible.tscn" id="8_hkj2b"]
+[ext_resource type="PackedScene" path="res://Escenas/Plataformero/Enemigos/zombi.tscn" id="90_zombi"]
 
 [node name="Pantalla1" type="Node2D" unique_id=458890401]
 
@@ -79,3 +80,9 @@ position = Vector2(248, 8)
 mira_a_la_izquierda = true
 
 [node name="Camara" type="Marker2D" parent="." unique_id=1490501821]
+
+[node name="Enemigos" type="Node2D" parent="." unique_id=1734920561]
+
+[node name="Zombi" parent="Enemigos" unique_id=535983310 instance=ExtResource("90_zombi")]
+position = Vector2(206, 131)
+

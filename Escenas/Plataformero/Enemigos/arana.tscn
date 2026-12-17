@@ -1,0 +1,28 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://Escenas/Plataformero/Enemigos/enemigo.tscn" id="1_base"]
+[ext_resource type="SpriteFrames" path="res://Escenas/Combate/Arana/arana_sprite_frames.tres" id="2_frames"]
+[ext_resource type="SpriteFrames" path="res://Escenas/Combate/Arana/arana_combate_frames.tres" id="3_frames_combate"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cuerpo_arana"]
+size = Vector2(26, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_contacto_arana"]
+size = Vector2(30, 12)
+
+[node name="Arana" instance=ExtResource("1_base")]
+frames_combate = ExtResource("3_frames_combate")
+ataque_a_distancia = true
+kit_combate = "arana"
+origen_disparo = Vector2(13, 6)
+
+[node name="CollisionShape2D" parent="." index="0"]
+position = Vector2(0, 7)
+shape = SubResource("RectangleShape2D_cuerpo_arana")
+
+[node name="Sprite2D" parent="." index="1"]
+sprite_frames = ExtResource("2_frames")
+
+[node name="CollisionShape2D" parent="ZonaContacto" index="0"]
+position = Vector2(0, 7)
+shape = SubResource("RectangleShape2D_contacto_arana")

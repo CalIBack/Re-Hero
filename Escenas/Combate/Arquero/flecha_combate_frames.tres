@@ -1,0 +1,32 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://Sprites/Enemigos/Arquero/Flecha_combate.png" id="1_hoja"]
+
+[sub_resource type="AtlasTexture" id="Atlas_Volar_0"]
+atlas = ExtResource("1_hoja")
+region = Rect2(0, 0, 33, 10)
+
+[sub_resource type="AtlasTexture" id="Atlas_Volar_1"]
+atlas = ExtResource("1_hoja")
+region = Rect2(33, 0, 33, 10)
+
+[sub_resource type="AtlasTexture" id="Atlas_Volar_2"]
+atlas = ExtResource("1_hoja")
+region = Rect2(66, 0, 33, 10)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_Volar_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_Volar_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_Volar_2")
+}],
+"loop": true,
+"name": &"Volar",
+"speed": 12.0
+}]

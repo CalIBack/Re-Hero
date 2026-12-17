@@ -37,7 +37,7 @@ const TIEMPO_COYOTE := 0.12
 @export_range(1, 10) var resistencia: int = 1
 @export_range(1, 10) var fuerza: int = 1
 @export_range(1, 10) var agilidad: int = 1
-@export_range(1, 10) var percepcion: int = 1
+@export_range(1, 10) var sabiduria: int = 1      # abarata subir de nivel en la lámpara (antes Percepción)
 @export_range(1, 10) var inteligencia: int = 1
 @export_range(1, 10) var suerte: int = 1
 @export_range(1, 10) var carisma: int = 1
@@ -54,6 +54,7 @@ const TIEMPO_COYOTE := 0.12
 var hp_maximo: int
 var hp_actual: int
 var mod_gravedad := 0.5 
+var velocidad_caida_max := 0.0      # 0 = sin tope (Main lo pone en las escaleras)
 var estado_atacando := false 
 var estado_herido := false
 var estado_muerto := false
@@ -83,6 +84,16 @@ var tiempo_curacion := 0.0
 var _tween_curacion: Tween = null
 
 var estado_transicionando := false
+
+# Modo dios del menú de trucos (F10 / F9): volás con WASD, más rápido, sin daño,
+# los enemigos no te arrancan combates y (si está marcado) atravesás paredes.
+var _en_modo_dios := false
+var _mascara_original := 0
+# Con un cuerpo a distancia (araña, arquero), el ataque dispara el proyectil de
+# ese cuerpo (telaraña, flecha) en vez de dar un espadazo.
+var ataca_a_distancia := false
+const FRAME_SUELTA_FLECHA := 4
+const ORIGEN_FLECHA := Vector2(10, -2)      # desde el centro del jugador (pies en +12), mirando a la derecha
 var _anim_ataque_bloqueada := ""
 var _tiempo_restante_ataque := 0.0
 var _contador_aire := 0
@@ -104,18 +115,14 @@ func reproducir_sfx(pista: AudioStream) -> void:
 	sfx_player.finished.connect(sfx_player.queue_free)
 
 func _ready() -> void:
-	hp_maximo = 90 + (constitucion * 10)
+	hp_maximo = _calcular_hp_maximo()
 	hp_actual = hp_maximo
 	rotador.scale.x = 1
 
+	add_to_group("jugador")
+	_mascara_original = collision_mask
 	if EstadoJuego.poseido:
-		anim.sprite_frames = preload("res://Escenas/Combate/enemigo_sprite_frames.tres")
-
-	if EstadoJuego.stats_guardados:
-		hp_actual = EstadoJuego.hp_guardado
-		usos_escudo = EstadoJuego.usos_escudo_guardado
-		llaves = EstadoJuego.llaves_guardadas
-		esquirlas_alma = EstadoJuego.esquirlas_guardadas
+		aplicar_cuerpo()
 
 	if hitbox_espada: hitbox_espada.add_to_group("arma_espada")
 	if hitbox_escudo: hitbox_escudo.add_to_group("arma_escudo")
@@ -133,6 +140,19 @@ func _ready() -> void:
 		banner.visible = false
 	
 	call_deferred("_notificar_estado_inicial")
+
+# Toma el cuerpo poseído guardado en EstadoJuego (sprites y forma de atacar).
+# Se usa al cargar el mundo y en el momento de poseer, al volver del combate.
+func aplicar_cuerpo() -> void:
+	anim.sprite_frames = EstadoJuego.frames_poseido if EstadoJuego.frames_poseido else preload("res://Escenas/Combate/Duende/enemigo_sprite_frames.tres")
+	# Las hojas de enemigos ya están al tamaño del mundo, con el origen en los pies.
+	anim.scale = Vector2.ONE
+	anim.offset = Vector2(0, Enemigo.offset_pies(anim.sprite_frames))
+	anim.position.y = 12
+	ataca_a_distancia = EstadoJuego.poseido_a_distancia
+	_terminar_ataque()
+	anim.play("Idle")
+	recalcular_stats()      # cada cuerpo tiene su propia vida máxima (ver kits_combate.gd)
 
 func _notificar_estado_inicial() -> void:
 	vida_cambiada.emit(hp_actual, hp_maximo)
@@ -155,6 +175,12 @@ func usar_llave() -> bool:
 		return false
 
 func _physics_process(delta: float) -> void:
+	if Trucos.modo_dios != _en_modo_dios:
+		_cambiar_modo_dios(Trucos.modo_dios)
+	if _en_modo_dios:
+		_mover_modo_dios(delta)
+		return
+
 	if is_on_floor():
 		_tiempo_coyote_restante = TIEMPO_COYOTE
 	else:
@@ -220,7 +246,7 @@ func _physics_process(delta: float) -> void:
 			
 		move_and_slide()
 		if is_on_floor() and direccion_y > 0: estado_escalando = false
-		if Input.is_action_just_pressed("ui_accept"):
+		if Input.is_action_just_pressed("saltar"):
 			estado_escalando = false
 			velocity.y = SALTO
 		return 
@@ -326,7 +352,8 @@ func _manejar_icono_interaccion(delta: float) -> void:
 		"palanca":
 			banner.texture = banner_palanca
 		_:
-			banner.texture = null
+			# Otros interactivos (ej. Slix) traen su propio cartel.
+			banner.texture = interactivo_cercano.icono_banner if "icono_banner" in interactivo_cercano else null
 
 func recolectar_esquirla(valor_base: int) -> void:
 	var bonus = suerte * 0.025
@@ -388,6 +415,8 @@ func quitar_escalera() -> void:
 func _aplicar_gravedad(delta: float) -> void:
 	if not is_on_floor():
 		velocity += (get_gravity() * mod_gravedad) * delta
+		if velocidad_caida_max > 0.0:
+			velocity.y = minf(velocity.y, velocidad_caida_max)
 
 func _manejar_muerte(delta: float) -> void:
 	velocity.x = move_toward(velocity.x, fuerza_empuje.x, VELOCIDAD)
@@ -409,11 +438,11 @@ func _manejar_salto() -> void:
 		_pos_y_caida_inicio = global_position.y
 		return
 		
-	if (Input.is_action_just_pressed("ui_accept") or Input.is_action_just_pressed("arriba")) and _tiempo_coyote_restante > 0.0:
+	if (Input.is_action_just_pressed("saltar") or Input.is_action_just_pressed("arriba")) and _tiempo_coyote_restante > 0.0:
 		velocity.y = SALTO
 		_tiempo_coyote_restante = 0.0
 		
-	if (Input.is_action_just_released("ui_accept") or Input.is_action_just_released("arriba")) and velocity.y < 0:
+	if (Input.is_action_just_released("saltar") or Input.is_action_just_released("arriba")) and velocity.y < 0:
 		velocity.y *= 0.5 
 
 func _manejar_movimiento(direccion: float, delta: float) -> void:
@@ -488,11 +517,22 @@ func _al_terminar_animacion() -> void:
 	elif anim.animation == "Salto": estado_aterrizando = false 
 
 func _al_cambiar_frame() -> void:
-	if anim.animation in ["Ataque", "Ataque Correr"] and anim.frame == 4:
+	if anim.animation in ["Ataque", "Ataque Correr"] and anim.frame == FRAME_SUELTA_FLECHA:
 		reproducir_sfx(sfx_ataque)
+		if ataca_a_distancia:
+			_disparar_flecha()
+
+func _disparar_flecha() -> void:
+	var lado := -1.0 if rotador.scale.x > 0 else 1.0     # rotador en 1 = mirando a la izquierda
+	var flecha: Node2D = KitsCombate.proyectil(EstadoJuego.kit_poseido)[0].instantiate()
+	flecha.direccion = lado
+	flecha.de_jugador = true
+	flecha.tirador = self
+	get_parent().add_child(flecha)
+	flecha.global_position = global_position + Vector2(ORIGEN_FLECHA.x * lado, ORIGEN_FLECHA.y)
 
 func _recibir_danio(_body: Node2D, lado_impacto: String) -> void:
-	if estado_herido or estado_muerto: return
+	if estado_herido or estado_muerto or _en_modo_dios: return
 	
 	estado_herido = true 
 	_terminar_ataque()
@@ -506,12 +546,17 @@ func _recibir_danio(_body: Node2D, lado_impacto: String) -> void:
 	var danio_base = 15 
 	var reduccion = (bonus_armadura * (1.0 + resistencia * 0.10)) / 100.0
 	var danio_recibido = max(0, int(danio_base * (1.0 - reduccion)))
+	if Trucos.invencible:
+		danio_recibido = 0                         # truco de testeo (F10)
 	
 	hp_actual -= danio_recibido
 	vida_cambiada.emit(hp_actual, hp_maximo)
 	reproducir_sfx(sfx_danio)
 	
-	if hp_actual <= 0: estado_muerto = true
+	if hp_actual <= 0:
+		estado_muerto = true
+		# Un momento para ver la caída y después la pantalla "HAS CAÍDO".
+		get_tree().create_timer(1.6).timeout.connect(EstadoJuego.mostrar_derrota)
 	
 	_iniciar_destello_invulnerabilidad()
 	
@@ -549,10 +594,101 @@ func _terminar_estado_herido() -> void:
 	elif area_derecha.has_overlapping_bodies(): _recibir_danio(area_derecha.get_overlapping_bodies()[0], "derecha")
 	elif area_arriba.has_overlapping_bodies(): _recibir_danio(area_arriba.get_overlapping_bodies()[0], "arriba")
 
+# Perdió el combate: queda tirado en el plataformero hasta que elija revivir.
+func caer() -> void:
+	hp_actual = 0
+	estado_muerto = true
+	vida_cambiada.emit(hp_actual, hp_maximo)
+	anim.play("Muerte")
+
+# Reaparece en "posicion" (la última lámpara) con la vida llena.
+func revivir(posicion: Vector2) -> void:
+	global_position = posicion
+	velocity = Vector2.ZERO
+	fuerza_empuje = Vector2.ZERO
+	hp_actual = hp_maximo
+	estado_muerto = false
+	estado_herido = false
+	_terminar_ataque()
+	_detener_efecto_curacion()
+	anim.material = null
+	anim.modulate.a = 1.0
+	anim.play("Idle")
+	set_physics_process(true)
+	vida_cambiada.emit(hp_actual, hp_maximo)
+	notificar_inventario_hud()
+
+# Vida máxima: la de la constitución más la diferencia del cuerpo poseído con el
+# caballero (el guerrero esqueleto tiene +30, la araña -15...).
+func _calcular_hp_maximo() -> int:
+	return 90 + (constitucion * 10) + EstadoJuego.bonus_vida_cuerpo()
+
 func recalcular_stats() -> void:
 	var hp_max_anterior = hp_maximo
-	hp_maximo = 90 + (constitucion * 10)
+	hp_maximo = _calcular_hp_maximo()
 	var diferencia = hp_maximo - hp_max_anterior
 	if diferencia > 0:
 		hp_actual = min(hp_actual + diferencia, hp_maximo)
+	hp_actual = min(hp_actual, hp_maximo)       # un cuerpo con menos vida no puede quedar "pasado"
 	vida_cambiada.emit(hp_actual, hp_maximo)
+
+# La vida es la misma en el plataformero y en el combate: al volver, el combate
+# devuelve la que quedó.
+func fijar_vida(valor: int) -> void:
+	hp_actual = clampi(valor, 0, hp_maximo)
+	vida_cambiada.emit(hp_actual, hp_maximo)
+
+# Parpadeo suave mientras dura la gracia al volver de un combate (ningún enemigo
+# puede arrancar otro combate en ese tiempo, ver EstadoJuego.GRACIA_AL_VOLVER).
+func iniciar_parpadeo_gracia(segundos: float) -> void:
+	var tween := create_tween().set_loops(maxi(1, int(segundos / 0.3)))
+	tween.tween_property(anim, "modulate:a", 0.45, 0.15)
+	tween.tween_property(anim, "modulate:a", 1.0, 0.15)
+
+# ------------------------------------------------------------------ modo dios (trucos)
+func _cambiar_modo_dios(activo: bool) -> void:
+	_en_modo_dios = activo
+	velocity = Vector2.ZERO
+	fuerza_empuje = Vector2.ZERO
+	if activo:
+		estado_escalando = false
+		estado_herido = false
+		estado_aterrizando = false
+		estado_bloqueando_impacto = false
+		estado_curando = false
+		_detener_efecto_curacion()
+		_terminar_ataque()
+		modulate = Color(1.0, 0.95, 0.6)           # tinte dorado: se ve que está activo
+	else:
+		collision_mask = _mascara_original
+		_atravesando_plataforma = false
+		modulate = Color.WHITE
+
+func _mover_modo_dios(delta: float) -> void:
+	collision_mask = 0 if Trucos.atravesar_paredes else _mascara_original
+	_manejar_interaccion()
+	_manejar_icono_interaccion(delta)
+	var dir := Vector2(Input.get_axis("izquierda", "derecha"), Input.get_axis("arriba", "abajo"))
+	if Input.is_action_pressed("saltar"):
+		dir.y = -1.0                                # Espacio también sube
+	velocity = dir.normalized() * VELOCIDAD * Trucos.MULT_VELOCIDAD_DIOS
+	move_and_slide()
+	if dir.x != 0:
+		rotador.scale.x = 1 if dir.x < 0 else -1
+	# El ataque también anda volando: rompe cajas y urnas, y con un cuerpo a
+	# distancia dispara (antes el modo dios ignoraba la tecla de ataque).
+	if estado_atacando:
+		_tiempo_restante_ataque -= delta
+		if _tiempo_restante_ataque <= 0.0:
+			_terminar_ataque()
+	if not estado_atacando and Input.is_action_pressed("ataque"):
+		_iniciar_ataque(dir.x)
+	if estado_atacando:
+		if anim.animation != _anim_ataque_bloqueada:
+			anim.play(_anim_ataque_bloqueada)
+		elif not anim.is_playing():
+			anim.play()
+		return
+	var animacion := "Correr" if dir != Vector2.ZERO else "Idle"
+	if anim.sprite_frames.has_animation(animacion) and anim.animation != animacion:
+		anim.play(animacion)

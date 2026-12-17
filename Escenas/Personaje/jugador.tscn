@@ -18,6 +18,10 @@
 [ext_resource type="AudioStream" uid="uid://dnivjlww7woap" path="res://Audio/Desbloqueo.wav" id="11_kbf0n"]
 [ext_resource type="Texture2D" uid="uid://doxdha1nkywxm" path="res://Sprites/Banners/BannerPalanca.png" id="15_5gfo2"]
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_orvxw"]
+radius = 9.0
+height = 24.0
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_e161w"]
 radius = 3.0150757
 height = 12.060302
@@ -67,12 +71,11 @@ banner_desbloquear = ExtResource("6_3tj32")
 banner_palanca = ExtResource("15_5gfo2")
 banner = NodePath("BannerInteractivo")
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=978928458]
-position = Vector2(1.9073486e-06, -1.1920929e-07)
-scale = Vector2(1.25, 1.25)
-polygon = PackedVector2Array(2.3999984, 9.599999, -1.9073486e-06, 9.599999, -2.4000013, 9.599999, -4.800001, 8.799999, -5.6000013, 2.3999999, -5.600001, -1.5999998, -4.0000014, -6.3999996, -1.6000018, -9.599999, 1.599998, -9.599999, 3.9999983, -6.3999996, 5.5999985, -1.6469569, 5.5999975, 2.4, 4.7999983, 8.799999)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=666678787]
+shape = SubResource("CapsuleShape2D_orvxw")
 
 [node name="DanioHitboxAbajo" type="Area2D" parent="." unique_id=1507051136]
+visible = false
 collision_layer = 0
 collision_mask = 4
 
@@ -84,6 +87,7 @@ shape = SubResource("CapsuleShape2D_e161w")
 debug_color = Color(0, 18.892157, 18.892157, 0.5529412)
 
 [node name="DanioHitboxArriba" type="Area2D" parent="." unique_id=346225480]
+visible = false
 collision_layer = 4
 collision_mask = 0
 
@@ -95,6 +99,7 @@ shape = SubResource("CapsuleShape2D_rvq8r")
 debug_color = Color(0, 18.892157, 18.892157, 0.5529412)
 
 [node name="DanioHitboxDerecha" type="Area2D" parent="." unique_id=922763210]
+visible = false
 collision_layer = 0
 collision_mask = 4
 
@@ -105,6 +110,7 @@ shape = SubResource("CapsuleShape2D_m61at")
 debug_color = Color(0, 18.892157, 18.892157, 0.5529412)
 
 [node name="DanioHitboxIzquierda" type="Area2D" parent="." unique_id=1602260082]
+visible = false
 collision_layer = 0
 collision_mask = 4
 
@@ -144,7 +150,7 @@ debug_color = Color(18.892157, 18.892157, 0, 0.5137255)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Rotador" unique_id=1407694860]
 unique_name_in_owner = true
-position = Vector2(-1, 0)
+position = Vector2(-1, -1)
 scale = Vector2(0.5623223, 0.5564804)
 sprite_frames = ExtResource("1_uhnff")
 animation = &"Idle"

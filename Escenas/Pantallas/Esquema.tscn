@@ -13,6 +13,10 @@
 [ext_resource type="PackedScene" uid="uid://bail8oyi0bgap" path="res://Escenas/Pantallas/pantalla_S2.tscn" id="9_xheqx"]
 [ext_resource type="PackedScene" uid="uid://bnnneg2rrl81o" path="res://Escenas/Pantallas/pantalla_S4.tscn" id="10_jep1t"]
 [ext_resource type="PackedScene" uid="uid://5ops7k6428fn" path="res://Escenas/Pantallas/pantalla_S1.tscn" id="13_u7715"]
+[ext_resource type="PackedScene" uid="uid://bafsbcvwjplp2" path="res://Escenas/Pantallas/pantalla_10.tscn" id="14_2mc3x"]
+[ext_resource type="PackedScene" uid="uid://bjet40428ny7t" path="res://Escenas/Pantallas/pantalla_11.tscn" id="15_1csdm"]
+[ext_resource type="PackedScene" uid="uid://boncn33hmls4i" path="res://Escenas/Pantallas/pantalla_12.tscn" id="16_mnpno"]
+[ext_resource type="PackedScene" uid="uid://dqomkoldrmkbq" path="res://Escenas/Pantallas/pantalla_13.tscn" id="17_ogcfm"]
 
 [node name="Region" type="Node2D" unique_id=1927998601]
 
@@ -53,3 +57,15 @@ position = Vector2(496, 304)
 
 [node name="Pantalla9" parent="." unique_id=1045537786 instance=ExtResource("9_sgff0")]
 position = Vector2(496, 0)
+
+[node name="Pantalla10" parent="." unique_id=628027352 instance=ExtResource("14_2mc3x")]
+position = Vector2(992, 304)
+
+[node name="Pantalla11" parent="." unique_id=1814650648 instance=ExtResource("15_1csdm")]
+position = Vector2(1392, 560)
+
+[node name="Pantalla12" parent="." unique_id=1626947609 instance=ExtResource("16_mnpno")]
+position = Vector2(2016, 1184)
+
+[node name="Pantalla13" parent="." unique_id=624663676 instance=ExtResource("17_ogcfm")]
+position = Vector2(2784, 1728)

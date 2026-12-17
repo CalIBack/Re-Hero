@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://Escenas/Plataformero/Proyectiles/flecha.gd" id="1_flecha"]
+[ext_resource type="SpriteFrames" path="res://Escenas/Combate/Arana/telarana_mundo_frames.tres" id="2_frames"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tela"]
+size = Vector2(8, 6)
+
+[node name="Telarana" type="Area2D"]
+script = ExtResource("1_flecha")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_tela")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("2_frames")
+animation = &"Volar"

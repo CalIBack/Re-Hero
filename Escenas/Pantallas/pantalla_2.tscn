@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://ca2xcwbc3pjbe" path="res://Escenas/Plataformero/salida.tscn" id="4_bk2p4"]
 [ext_resource type="PackedScene" uid="uid://cr6cugkv1c6r" path="res://Escenas/Plataformero/Interactivos/ParedRompible/paredRompible.tscn" id="5_bk2p4"]
 [ext_resource type="PackedScene" uid="uid://7nn1j1xnaui2" path="res://Escenas/Plataformero/Interactivos/Herrero/herrero.tscn" id="5_m6uol"]
+[ext_resource type="PackedScene" path="res://Escenas/Plataformero/Enemigos/arana.tscn" id="90_arana"]
 
 [node name="Pantalla2" type="Node2D" unique_id=458890401]
 
@@ -37,6 +38,10 @@ position = Vector2(136, -156)
 rotation = 1.5707964
 nombre_pantalla_destino = "Pantalla3"
 
+[node name="Salida3" parent="Salidas" unique_id=237236310 instance=ExtResource("4_bk2p4")]
+position = Vector2(-252, 40)
+nombre_pantalla_destino = "PantallaS2"
+
 [node name="ParedSecreta" type="Node2D" parent="." unique_id=1690338878]
 
 [node name="ParedRompible" parent="ParedSecreta" unique_id=316754497 instance=ExtResource("5_bk2p4")]
@@ -47,3 +52,8 @@ position = Vector2(-248, 56)
 
 [node name="Herrero" parent="." unique_id=2029330968 instance=ExtResource("5_m6uol")]
 position = Vector2(-144, 16)
+
+[node name="Enemigos" type="Node2D" parent="." unique_id=1590341827]
+
+[node name="Arana" parent="Enemigos" unique_id=646490236 instance=ExtResource("90_arana")]
+position = Vector2(128, -12)

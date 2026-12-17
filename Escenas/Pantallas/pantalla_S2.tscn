@@ -2,6 +2,7 @@
 
 [ext_resource type="TileSet" uid="uid://eddv30wato5g" path="res://Tilesets/demo.tres" id="1_ewvne"]
 [ext_resource type="PackedScene" uid="uid://dmr2jn8q2apd5" path="res://Escenas/Plataformero/Solidos, Bordes y Fondos/bordes.tscn" id="3_3xwmx"]
+[ext_resource type="PackedScene" path="res://Escenas/Plataformero/Interactivos/Slix/slix.tscn" id="4_1p7bc"]
 [ext_resource type="PackedScene" uid="uid://ca2xcwbc3pjbe" path="res://Escenas/Plataformero/salida.tscn" id="4_fwx0k"]
 
 [node name="PantallaS2" type="Node2D" unique_id=458890401]
@@ -28,5 +29,9 @@ tile_set = ExtResource("1_ewvne")
 [node name="Salida1" parent="Salidas" unique_id=62743793 instance=ExtResource("4_fwx0k")]
 position = Vector2(-244, 40)
 nombre_pantalla_destino = "Pantalla2"
+
+[node name="Slix" parent="." unique_id=1788881563 instance=ExtResource("4_1p7bc")]
+texture_filter = 1
+position = Vector2(-24, 144)
 
 [node name="Camara" type="Marker2D" parent="." unique_id=531635398]

@@ -7,6 +7,8 @@ func _ready() -> void:
 	body_exited.connect(_on_body_exited)
 
 func interactuar(jugador) -> void:
+	# Descansar en una lámpara la convierte en el punto donde se revive al caer.
+	EstadoJuego.registrar_descanso(self)
 	var menu = get_tree().get_first_node_in_group("menu_subida_nivel")
 	if menu:
 		menu.abrir(jugador)

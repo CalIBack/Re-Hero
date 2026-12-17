@@ -1,21 +1,51 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=7 format=3]
 
-[ext_resource type="Script" path="res://Escenas/Plataformero/Enemigos/enemigo.gd" id="1_enemigo"]
-[ext_resource type="SpriteFrames" path="res://Escenas/Combate/enemigo_sprite_frames.tres" id="2_frames"]
+[ext_resource type="Script" uid="uid://cs8ambkajhu1f" path="res://Escenas/Plataformero/Enemigos/enemigo.gd" id="1_enemigo"]
+[ext_resource type="SpriteFrames" uid="uid://bodclpoot12vw" path="res://Escenas/Combate/Duende/enemigo_sprite_frames.tres" id="2_frames"]
+[ext_resource type="SpriteFrames" path="res://Escenas/Combate/Duende/duende_combate_frames.tres" id="3_frames_combate"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_enemigo"]
-size = Vector2(16, 26)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cuerpo"]
+size = Vector2(14, 26)
 
-[node name="Enemigo" type="Area2D"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_deteccion"]
+size = Vector2(112, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_contacto"]
+size = Vector2(20, 26)
+
+[node name="Enemigo" type="CharacterBody2D"]
 collision_layer = 128
-collision_mask = 32
+collision_mask = 3
 script = ExtResource("1_enemigo")
+frames_combate = ExtResource("3_frames_combate")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-shape = SubResource("RectangleShape2D_enemigo")
+shape = SubResource("RectangleShape2D_cuerpo")
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="."]
-scale = Vector2(0.5623223, 0.5564804)
-offset = Vector2(0, -10)
+texture_filter = 1
+position = Vector2(0, 13)
 sprite_frames = ExtResource("2_frames")
 animation = &"Idle"
+
+[node name="ZonaDeteccion" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaDeteccion"]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_deteccion")
+debug_color = Color(1, 0.6, 0, 0.15)
+
+[node name="ZonaContacto" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaContacto"]
+shape = SubResource("RectangleShape2D_contacto")
+debug_color = Color(1, 0, 0, 0.3)
+
+[node name="DetectorBorde" type="RayCast2D" parent="."]
+position = Vector2(-9, 0)
+target_position = Vector2(0, 24)
+collision_mask = 3

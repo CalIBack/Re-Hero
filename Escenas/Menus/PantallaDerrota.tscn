@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Escenas/Menus/pantalla_derrota.gd" id="1_derrota"]
+
+[node name="PantallaDerrota" type="CanvasLayer"]
+script = ExtResource("1_derrota")

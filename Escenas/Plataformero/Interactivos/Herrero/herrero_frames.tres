@@ -1,0 +1,53 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://di1vmtt8cxikk"]
+
+[ext_resource type="Texture2D" uid="uid://cixw5ivg0osxy" path="res://Sprites/Plataformero/Herrero_martillo.png" id="1_hoja"]
+
+[sub_resource type="AtlasTexture" id="Atlas_Martillar_0"]
+atlas = ExtResource("1_hoja")
+region = Rect2(0, 0, 24, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_Martillar_1"]
+atlas = ExtResource("1_hoja")
+region = Rect2(24, 0, 24, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_Martillar_2"]
+atlas = ExtResource("1_hoja")
+region = Rect2(48, 0, 24, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_Martillar_3"]
+atlas = ExtResource("1_hoja")
+region = Rect2(72, 0, 24, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_Martillar_4"]
+atlas = ExtResource("1_hoja")
+region = Rect2(96, 0, 24, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_Martillar_5"]
+atlas = ExtResource("1_hoja")
+region = Rect2(120, 0, 24, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_Martillar_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_Martillar_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_Martillar_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_Martillar_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_Martillar_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_Martillar_5")
+}],
+"loop": 1,
+"name": &"Martillar",
+"speed": 8.0
+}]

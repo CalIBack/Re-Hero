@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://ggrb3n4hwi03" path="res://Escenas/Plataformero/Interactivos/Puerta/puerta.tscn" id="5_s1ls3"]
 [ext_resource type="PackedScene" uid="uid://dvf75cby14ef8" path="res://Escenas/Plataformero/Interactivos/Escalera/escalera_2.tscn" id="7_abma1"]
 [ext_resource type="PackedScene" uid="uid://xmsw2mrb572q" path="res://Escenas/Plataformero/Interactivos/Escalera/escalera_3.tscn" id="8_qcihh"]
-[ext_resource type="Texture2D" uid="uid://ots7nys2t5c1" path="res://Sprites/Tileset.png" id="9_088lk"]
+[ext_resource type="Texture2D" uid="uid://ots7nys2t5c1" path="res://Sprites/Tileset/Tileset.png" id="9_088lk"]
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_57d2x"]
 resource_name = "Interactivos"

@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://c2ky3b7v0e04t"]
+
+[ext_resource type="Script" uid="uid://deueko6kdoe52" path="res://Escenas/Plataformero/Interactivos/Slix/slix.gd" id="1_slix"]
+[ext_resource type="SpriteFrames" uid="uid://dv0yq28q4u1ov" path="res://Escenas/Plataformero/Interactivos/Slix/slix_frames.tres" id="2_frames"]
+[ext_resource type="Texture2D" uid="uid://4puihdbe1xg6" path="res://Sprites/Slix_retrato.png" id="3_retrato"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_zona"]
+size = Vector2(80, 56)
+
+[node name="Slix" type="Node2D" unique_id=1900306016]
+script = ExtResource("1_slix")
+retrato = ExtResource("3_retrato")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1030574869]
+texture_filter = 1
+sprite_frames = ExtResource("2_frames")
+animation = &"Idle"
+autoplay = "Idle"
+frame_progress = 0.38258252
+offset = Vector2(0, -14)
+
+[node name="ZonaInteraccion" type="Area2D" parent="." unique_id=763405393]
+collision_layer = 0
+collision_mask = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaInteraccion" unique_id=2006283509]
+position = Vector2(-8, -20)
+shape = SubResource("RectangleShape2D_zona")
+debug_color = Color(0.2, 0.8, 0.3, 0.2)

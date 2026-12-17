@@ -25,4 +25,4 @@ tile_map_data = PackedByteArray("AAAFAPv/AQAAAAAADgD5////AQAAAAAADgACAAQAAQAAAAA
 
 [node name="Salida1" parent="." unique_id=62743793 instance=ExtResource("2_o8nvg")]
 position = Vector2(220, 8)
-nombre_pantalla_destino = "Pantalla4"
+nombre_pantalla_destino = "Pantalla7"

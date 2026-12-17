@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://Escenas/Plataformero/Enemigos/enemigo.tscn" id="1_base"]
+[ext_resource type="SpriteFrames" path="res://Escenas/Combate/Zombi/zombi_sprite_frames.tres" id="2_frames"]
+[ext_resource type="SpriteFrames" path="res://Escenas/Combate/Zombi/zombi_combate_frames.tres" id="3_frames_combate"]
+
+[node name="Zombi" instance=ExtResource("1_base")]
+frames_combate = ExtResource("3_frames_combate")
+kit_combate = "zombi"
+velocidad_persecucion = 38.0
+velocidad_vuelta = 25.0
+tiempo_alerta = 0.6
+tiempo_espera = 3.0
+tamano_zona_deteccion = Vector2(130, 40)
+
+[node name="Sprite2D" parent="." index="1"]
+sprite_frames = ExtResource("2_frames")

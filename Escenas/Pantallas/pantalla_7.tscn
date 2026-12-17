@@ -82,7 +82,7 @@ nombre_pantalla_destino = "Pantalla8"
 
 [node name="Salida3" parent="Salidas" unique_id=794747560 instance=ExtResource("5_y3xdf")]
 position = Vector2(-252, 24)
-nombre_pantalla_destino = "PantallaS2"
+nombre_pantalla_destino = "PantallaS4"
 
 [node name="ParedSecreta" type="Node2D" parent="." unique_id=279850439]
 
@@ -93,3 +93,5 @@ position = Vector2(-248, 24)
 position = Vector2(-248, 40)
 
 [node name="Camara" type="Marker2D" parent="." unique_id=1982408356]
+
+[node name="Enemigos" type="Node2D" parent="." unique_id=1863673106]

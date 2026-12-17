@@ -1,0 +1,1383 @@
+[gd_scene format=3 uid="uid://bac03v5fsoirt"]
+
+[ext_resource type="Script" uid="uid://cdglgkp0bcyk7" path="res://Escenas/Menus/menu_principal.gd" id="1_jtf3r"]
+[ext_resource type="Texture2D" uid="uid://byhh4tvvpo7m6" path="res://Sprites/Menu/muro.png" id="2_307vl"]
+[ext_resource type="FontFile" uid="uid://b818ljhcltq6j" path="res://Tipografias/Jacquard24-Regular.ttf" id="3_vw5nr"]
+[ext_resource type="FontVariation" path="res://Tipografias/PixelifySans_Bold.tres" id="4_vagmd"]
+[ext_resource type="Texture2D" uid="uid://b6fxxh337bqgj" path="res://Sprites/Menu/punteado_oro.png" id="5_6583c"]
+[ext_resource type="Texture2D" uid="uid://begs5y50pmgdl" path="res://Sprites/Menu/punteado_pergamino.png" id="6_utp4o"]
+[ext_resource type="Texture2D" uid="uid://ow02g32uxnj2" path="res://Sprites/Menu/lamina_caballero.png" id="7_i74ub"]
+[ext_resource type="Texture2D" uid="uid://da8q84ca5xvol" path="res://Sprites/Menu/costura.png" id="8_ewxhe"]
+[ext_resource type="Texture2D" uid="uid://mwak0uic3532" path="res://Sprites/Menu/punteado_tinta.png" id="9_gsv35"]
+[ext_resource type="FontVariation" path="res://Tipografias/PixelifySans_SemiBold.tres" id="10_3dgq4"]
+[ext_resource type="Texture2D" uid="uid://ce60grj7g78yg" path="res://Sprites/Menu/deslizador.png" id="11_cqu34"]
+[ext_resource type="Texture2D" uid="uid://cf5bfogdtp1i3" path="res://Sprites/Menu/deslizador_activo.png" id="12_g0lyx"]
+
+[sub_resource type="Gradient" id="Gradient_gub2r"]
+offsets = PackedFloat32Array(0, 0.48, 1)
+colors = PackedColorArray(0.16862746, 0.13725491, 0.21960784, 1, 0.14117648, 0.10980392, 0.18039216, 1, 0.08235294, 0.0627451, 0.10980392, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bmucw"]
+gradient = SubResource("Gradient_gub2r")
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_3dd1c"]
+colors = PackedColorArray(1, 0.6, 0.18, 0.35, 1, 0.6, 0.18, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_t40cs"]
+gradient = SubResource("Gradient_3dd1c")
+fill = 1
+fill_from = Vector2(0.5, 0.18)
+fill_to = Vector2(0.5, 0.85)
+
+[sub_resource type="Gradient" id="Gradient_es0sj"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(1, 0.9411765, 0.7529412, 1, 1, 0.6039216, 0.18039216, 1, 0.7058824, 0.27450982, 0.101960786, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bvh45"]
+gradient = SubResource("Gradient_es0sj")
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_mgck3"]
+colors = PackedColorArray(1, 0.6, 0.18, 0.35, 1, 0.6, 0.18, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_3pcev"]
+gradient = SubResource("Gradient_mgck3")
+fill = 1
+fill_from = Vector2(0.5, 0.18)
+fill_to = Vector2(0.5, 0.85)
+
+[sub_resource type="Gradient" id="Gradient_smoq5"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(1, 0.9411765, 0.7529412, 1, 1, 0.6039216, 0.18039216, 1, 0.7058824, 0.27450982, 0.101960786, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_pxqmn"]
+gradient = SubResource("Gradient_smoq5")
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_pic6q"]
+offsets = PackedFloat32Array(0, 0.25, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x7u04"]
+content_margin_left = 14.0
+content_margin_top = 16.0
+content_margin_right = 14.0
+content_margin_bottom = 16.0
+bg_color = Color(0.36862746, 0.1882353, 0.1254902, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 7
+border_color = Color(0.105882354, 0.05490196, 0.03137255, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nn328"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 1, 1, 0)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.6627451, 0.40392157, 0.23137255, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lljdx"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0.078431375, 0.05490196, 0.10980392, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.90588236, 0.8039216, 0.5803922, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ydeor"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.36862746, 0.1882353, 0.1254902, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.105882354, 0.05490196, 0.03137255, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_10oia"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 1, 1, 0)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.6627451, 0.40392157, 0.23137255, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ps3wh"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.92156863, 0.8509804, 0.6901961, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.7176471, 0.6039216, 0.41568628, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pvt0q"]
+content_margin_left = 3.0
+content_margin_top = 3.0
+content_margin_right = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.9411765, 0.8784314, 0.73333335, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.23137255, 0.16470589, 0.10980392, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iimij"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.5411765, 0.41568628, 0.26666668, 1)
+border_color = Color(0.5411765, 0.41568628, 0.26666668, 1)
+
+[sub_resource type="Gradient" id="Gradient_pj273"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(0.06, 0.05, 0.08, 0.18, 0.06, 0.05, 0.08, 0, 0.06, 0.05, 0.08, 0.5)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_txh4a"]
+gradient = SubResource("Gradient_pj273")
+fill_to = Vector2(0, 1)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_t5f67"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_v0y2i"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(0.67, 0.96, 1, 0.55, 0.35, 0.78, 0.94, 0.15, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ovovs"]
+gradient = SubResource("Gradient_v0y2i")
+fill = 1
+fill_from = Vector2(0.5, 0.7)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Gradient" id="Gradient_wc5h5"]
+colors = PackedColorArray(0.47, 0.84, 0.96, 0.22, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dc1xt"]
+gradient = SubResource("Gradient_wc5h5")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b658p"]
+content_margin_left = 0.0
+content_margin_top = 8.0
+content_margin_right = 0.0
+content_margin_bottom = 8.0
+bg_color = Color(0.30980393, 0.15294118, 0.08627451, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.16470589, 0.078431375, 0.039215688, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qr5rs"]
+content_margin_left = 11.0
+content_margin_top = 11.0
+content_margin_right = 11.0
+content_margin_bottom = 11.0
+bg_color = Color(0.92156863, 0.8509804, 0.6901961, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.7176471, 0.6039216, 0.41568628, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2mk5t"]
+content_margin_left = 22.0
+content_margin_top = 3.0
+content_margin_right = 22.0
+content_margin_bottom = 3.0
+bg_color = Color(0.9254902, 0.8745098, 0.7529412, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.16470589, 0.11372549, 0.047058824, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x2c38"]
+content_margin_left = 26.0
+content_margin_top = 3.0
+content_margin_right = 26.0
+content_margin_bottom = 3.0
+bg_color = Color(0.5411765, 0.4, 0.1254902, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.16470589, 0.11372549, 0.047058824, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yhghr"]
+content_margin_left = 22.0
+content_margin_top = 3.0
+content_margin_right = 22.0
+content_margin_bottom = 3.0
+bg_color = Color(0.84705883, 0.76862746, 0.6039216, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.16470589, 0.11372549, 0.047058824, 0.6)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_k0xyn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o6lrq"]
+content_margin_left = 26.0
+content_margin_top = 3.0
+content_margin_right = 26.0
+content_margin_bottom = 3.0
+bg_color = Color(0.7058824, 0.6039216, 0.40784314, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.16470589, 0.11372549, 0.047058824, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_82up4"]
+content_margin_left = 22.0
+content_margin_top = 3.0
+content_margin_right = 22.0
+content_margin_bottom = 3.0
+bg_color = Color(0.9254902, 0.8745098, 0.7529412, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.16470589, 0.11372549, 0.047058824, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ftxon"]
+content_margin_left = 26.0
+content_margin_top = 3.0
+content_margin_right = 26.0
+content_margin_bottom = 3.0
+bg_color = Color(0.5411765, 0.4, 0.1254902, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.16470589, 0.11372549, 0.047058824, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rd34o"]
+content_margin_left = 22.0
+content_margin_top = 3.0
+content_margin_right = 22.0
+content_margin_bottom = 3.0
+bg_color = Color(0.84705883, 0.76862746, 0.6039216, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.16470589, 0.11372549, 0.047058824, 0.6)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8d7nh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vtgku"]
+content_margin_left = 26.0
+content_margin_top = 3.0
+content_margin_right = 26.0
+content_margin_bottom = 3.0
+bg_color = Color(0.7058824, 0.6039216, 0.40784314, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.16470589, 0.11372549, 0.047058824, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_25ifu"]
+content_margin_left = 22.0
+content_margin_top = 3.0
+content_margin_right = 22.0
+content_margin_bottom = 3.0
+bg_color = Color(0.9254902, 0.8745098, 0.7529412, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.16470589, 0.11372549, 0.047058824, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3vqfa"]
+content_margin_left = 26.0
+content_margin_top = 3.0
+content_margin_right = 26.0
+content_margin_bottom = 3.0
+bg_color = Color(0.5411765, 0.4, 0.1254902, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.16470589, 0.11372549, 0.047058824, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m2bca"]
+content_margin_left = 22.0
+content_margin_top = 3.0
+content_margin_right = 22.0
+content_margin_bottom = 3.0
+bg_color = Color(0.84705883, 0.76862746, 0.6039216, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.16470589, 0.11372549, 0.047058824, 0.6)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_l8vny"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i6cig"]
+content_margin_left = 26.0
+content_margin_top = 3.0
+content_margin_right = 26.0
+content_margin_bottom = 3.0
+bg_color = Color(0.7058824, 0.6039216, 0.40784314, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.16470589, 0.11372549, 0.047058824, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qdfyn"]
+content_margin_left = 22.0
+content_margin_top = 3.0
+content_margin_right = 22.0
+content_margin_bottom = 3.0
+bg_color = Color(0.9254902, 0.8745098, 0.7529412, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.16470589, 0.11372549, 0.047058824, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gp8vc"]
+content_margin_left = 26.0
+content_margin_top = 3.0
+content_margin_right = 26.0
+content_margin_bottom = 3.0
+bg_color = Color(0.5411765, 0.4, 0.1254902, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.16470589, 0.11372549, 0.047058824, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nknoq"]
+content_margin_left = 22.0
+content_margin_top = 3.0
+content_margin_right = 22.0
+content_margin_bottom = 3.0
+bg_color = Color(0.84705883, 0.76862746, 0.6039216, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.16470589, 0.11372549, 0.047058824, 0.6)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ceqn7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1gyn8"]
+content_margin_left = 26.0
+content_margin_top = 3.0
+content_margin_right = 26.0
+content_margin_bottom = 3.0
+bg_color = Color(0.7058824, 0.6039216, 0.40784314, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.16470589, 0.11372549, 0.047058824, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qoa2s"]
+content_margin_left = 0.0
+content_margin_top = 3.0
+content_margin_right = 0.0
+content_margin_bottom = 3.0
+bg_color = Color(0.7882353, 0.6627451, 0.4117647, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.16470589, 0.11372549, 0.047058824, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_drxnx"]
+content_margin_left = 0.0
+content_margin_top = 3.0
+content_margin_right = 0.0
+content_margin_bottom = 3.0
+bg_color = Color(0.5411765, 0.4, 0.1254902, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.16470589, 0.11372549, 0.047058824, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_26oav"]
+content_margin_left = 0.0
+content_margin_top = 3.0
+content_margin_right = 0.0
+content_margin_bottom = 3.0
+bg_color = Color(0.6901961, 0.5137255, 0.16470589, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.16470589, 0.11372549, 0.047058824, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y7i0m"]
+content_margin_left = 0.0
+content_margin_top = 3.0
+content_margin_right = 0.0
+content_margin_bottom = 3.0
+bg_color = Color(0.7882353, 0.6627451, 0.4117647, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.16470589, 0.11372549, 0.047058824, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_63sw0"]
+content_margin_left = 0.0
+content_margin_top = 3.0
+content_margin_right = 0.0
+content_margin_bottom = 3.0
+bg_color = Color(0.5411765, 0.4, 0.1254902, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.16470589, 0.11372549, 0.047058824, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6m3e6"]
+content_margin_left = 0.0
+content_margin_top = 3.0
+content_margin_right = 0.0
+content_margin_bottom = 3.0
+bg_color = Color(0.6901961, 0.5137255, 0.16470589, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.16470589, 0.11372549, 0.047058824, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ux0we"]
+content_margin_left = 12.0
+content_margin_top = 3.0
+content_margin_right = 12.0
+content_margin_bottom = 3.0
+bg_color = Color(0.5411765, 0.4, 0.1254902, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.16470589, 0.11372549, 0.047058824, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jfp7a"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 1, 1, 0)
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.9019608, 0.65882355, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u47n1"]
+content_margin_left = 8.0
+content_margin_top = 5.0
+content_margin_right = 8.0
+content_margin_bottom = 5.0
+bg_color = Color(0.8627451, 0.7647059, 0.5764706, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.16470589, 0.11372549, 0.047058824, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bncv5"]
+content_margin_left = 8.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+content_margin_bottom = 2.0
+bg_color = Color(0.078431375, 0.05490196, 0.10980392, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.90588236, 0.8039216, 0.5803922, 0.9)
+
+[sub_resource type="Gradient" id="Gradient_pt6de"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0, 0.03, 0.02, 0.05, 0.7)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ldvwp"]
+gradient = SubResource("Gradient_pt6de")
+fill = 1
+fill_from = Vector2(0.5, 0.48)
+fill_to = Vector2(1.05, 0.48)
+
+[node name="MenuPrincipal" type="Control" unique_id=1816414420]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jtf3r")
+
+[node name="Fondo" type="TextureRect" parent="." unique_id=587361853]
+texture_filter = 2
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_bmucw")
+expand_mode = 1
+
+[node name="Muro" type="TextureRect" parent="." unique_id=977635208]
+modulate = Color(1, 1, 1, 0.5)
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("2_307vl")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="HaloIzq" type="TextureRect" parent="." unique_id=760597652]
+unique_name_in_owner = true
+texture_filter = 2
+layout_mode = 0
+anchor_left = 0.055
+anchor_top = 0.14
+anchor_right = 0.055
+anchor_bottom = 0.14
+offset_left = -41.0
+offset_right = 41.0
+offset_bottom = 133.0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_t40cs")
+expand_mode = 1
+
+[node name="LlamaIzq" type="TextureRect" parent="." unique_id=1303122790]
+unique_name_in_owner = true
+texture_filter = 2
+layout_mode = 0
+anchor_left = 0.055
+anchor_top = 0.16
+anchor_right = 0.055
+anchor_bottom = 0.16
+offset_left = -4.0
+offset_right = 5.0
+offset_bottom = 13.0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_bvh45")
+expand_mode = 1
+
+[node name="SoporteIzq" type="ColorRect" parent="." unique_id=1979594591]
+layout_mode = 0
+anchor_left = 0.055
+anchor_top = 0.16
+anchor_right = 0.055
+anchor_bottom = 0.16
+offset_left = -8.0
+offset_top = 13.0
+offset_right = 8.0
+offset_bottom = 19.0
+mouse_filter = 2
+color = Color(0.23137255, 0.16470589, 0.10980392, 1)
+
+[node name="HaloDer" type="TextureRect" parent="." unique_id=2095172760]
+unique_name_in_owner = true
+texture_filter = 2
+layout_mode = 0
+anchor_left = 0.945
+anchor_top = 0.14
+anchor_right = 0.945
+anchor_bottom = 0.14
+offset_left = -41.0
+offset_right = 41.0
+offset_bottom = 133.0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_3pcev")
+expand_mode = 1
+
+[node name="LlamaDer" type="TextureRect" parent="." unique_id=1696679635]
+unique_name_in_owner = true
+texture_filter = 2
+layout_mode = 0
+anchor_left = 0.945
+anchor_top = 0.16
+anchor_right = 0.945
+anchor_bottom = 0.16
+offset_left = -4.0
+offset_right = 5.0
+offset_bottom = 13.0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_pxqmn")
+expand_mode = 1
+
+[node name="SoporteDer" type="ColorRect" parent="." unique_id=170249852]
+layout_mode = 0
+anchor_left = 0.945
+anchor_top = 0.16
+anchor_right = 0.945
+anchor_bottom = 0.16
+offset_left = -8.0
+offset_top = 13.0
+offset_right = 8.0
+offset_bottom = 19.0
+mouse_filter = 2
+color = Color(0.23137255, 0.16470589, 0.10980392, 1)
+
+[node name="Brasas" type="CPUParticles2D" parent="." unique_id=642557869]
+unique_name_in_owner = true
+position = Vector2(373, 424)
+amount = 16
+lifetime = 9.0
+preprocess = 9.0
+emission_shape = 3
+emission_rect_extents = Vector2(373, 2)
+direction = Vector2(0, -1)
+spread = 6.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 9.0
+initial_velocity_max = 15.0
+scale_amount_min = 2.0
+scale_amount_max = 2.0
+color = Color(1, 0.6039216, 0.23529412, 1)
+color_ramp = SubResource("Gradient_pic6q")
+
+[node name="Portada" type="Control" parent="." unique_id=1278025950]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -110.0
+offset_top = -96.0
+offset_right = 110.0
+offset_bottom = 104.0
+mouse_filter = 2
+
+[node name="TapaPortada" type="PanelContainer" parent="Portada" unique_id=1247964615]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+offset_left = 10.0
+offset_right = -10.0
+offset_bottom = 150.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_x7u04")
+
+[node name="BordeInterior" type="PanelContainer" parent="Portada/TapaPortada" unique_id=1967092917]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_nn328")
+
+[node name="Contenido" type="VBoxContainer" parent="Portada/TapaPortada/BordeInterior" unique_id=1216620180]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Gema" type="Control" parent="Portada/TapaPortada/BordeInterior/Contenido" unique_id=240343014]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="Borde" type="ColorRect" parent="Portada/TapaPortada/BordeInterior/Contenido/Gema" unique_id=658102942]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 21.0
+offset_bottom = 21.0
+rotation = 0.7853982
+pivot_offset = Vector2(9, 9)
+mouse_filter = 2
+color = Color(0.16470589, 0.11372549, 0.047058824, 1)
+
+[node name="Centro" type="ColorRect" parent="Portada/TapaPortada/BordeInterior/Contenido/Gema" unique_id=1726020062]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 20.0
+offset_bottom = 20.0
+rotation = 0.7853982
+pivot_offset = Vector2(8, 8)
+mouse_filter = 2
+color = Color(0.8784314, 0.7019608, 0.2901961, 1)
+
+[node name="Titulo" type="Label" parent="Portada/TapaPortada/BordeInterior/Contenido" unique_id=1909401248]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9490196, 0.89411765, 0.7607843, 1)
+theme_override_colors/font_shadow_color = Color(0.105882354, 0.05490196, 0.03137255, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("3_vw5nr")
+theme_override_font_sizes/font_size = 40
+text = "RE-HERO"
+horizontal_alignment = 1
+
+[node name="Subtitulo" type="Label" parent="Portada/TapaPortada/BordeInterior/Contenido" unique_id=866962102]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.90588236, 0.8039216, 0.5803922, 1)
+theme_override_fonts/font = ExtResource("4_vagmd")
+theme_override_font_sizes/font_size = 10
+text = "CRÓNICA DE LA LLAMA"
+horizontal_alignment = 1
+
+[node name="Linea" type="TextureRect" parent="Portada/TapaPortada/BordeInterior/Contenido" unique_id=542921746]
+custom_minimum_size = Vector2(120, 2)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("5_6583c")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Cartel" type="PanelContainer" parent="Portada" unique_id=60781258]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -88.0
+offset_top = 170.0
+offset_right = 88.0
+offset_bottom = 198.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lljdx")
+
+[node name="Texto" type="Label" parent="Portada/Cartel" unique_id=1857401318]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9490196, 0.89411765, 0.7607843, 1)
+theme_override_fonts/font = ExtResource("4_vagmd")
+theme_override_font_sizes/font_size = 10
+text = "PULSA CUALQUIER TECLA"
+horizontal_alignment = 1
+
+[node name="Libro" type="Control" parent="." unique_id=22803592]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_left = 0.08
+anchor_top = 0.17
+anchor_right = 0.92
+anchor_bottom = 0.91
+mouse_filter = 2
+
+[node name="Tapa" type="Panel" parent="Libro" unique_id=2014591681]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ydeor")
+
+[node name="BordeInterior" type="Panel" parent="Libro" unique_id=745818193]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = -4.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_10oia")
+
+[node name="Hojas" type="HBoxContainer" parent="Libro" unique_id=969463212]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_top = 9.0
+offset_right = -9.0
+offset_bottom = -9.0
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="PaginaIzquierda" type="PanelContainer" parent="Libro/Hojas" unique_id=1123949488]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ps3wh")
+
+[node name="Contenido" type="VBoxContainer" parent="Libro/Hojas/PaginaIzquierda" unique_id=304706871]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="Encabezado" type="HBoxContainer" parent="Libro/Hojas/PaginaIzquierda/Contenido" unique_id=1446488224]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Rombo" type="Control" parent="Libro/Hojas/PaginaIzquierda/Contenido/Encabezado" unique_id=29330228]
+custom_minimum_size = Vector2(9, 9)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="Borde" type="ColorRect" parent="Libro/Hojas/PaginaIzquierda/Contenido/Encabezado/Rombo" unique_id=325525613]
+layout_mode = 0
+offset_left = 0.5
+offset_top = 0.5
+offset_right = 8.5
+offset_bottom = 8.5
+rotation = 0.7853982
+pivot_offset = Vector2(4, 4)
+mouse_filter = 2
+color = Color(0.16470589, 0.11372549, 0.047058824, 1)
+
+[node name="Centro" type="ColorRect" parent="Libro/Hojas/PaginaIzquierda/Contenido/Encabezado/Rombo" unique_id=392624979]
+layout_mode = 0
+offset_left = 1.5
+offset_top = 1.5
+offset_right = 7.5
+offset_bottom = 7.5
+rotation = 0.7853982
+pivot_offset = Vector2(3, 3)
+mouse_filter = 2
+color = Color(0.5568628, 0.12156863, 0.10980392, 1)
+
+[node name="Titulo" type="Label" parent="Libro/Hojas/PaginaIzquierda/Contenido/Encabezado" unique_id=1563178711]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.23137255, 0.16470589, 0.10980392, 1)
+theme_override_fonts/font = ExtResource("4_vagmd")
+theme_override_font_sizes/font_size = 10
+text = "LÁMINA"
+
+[node name="Linea" type="TextureRect" parent="Libro/Hojas/PaginaIzquierda/Contenido/Encabezado" unique_id=255031495]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("6_utp4o")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Marco" type="PanelContainer" parent="Libro/Hojas/PaginaIzquierda/Contenido" unique_id=1516188919]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pvt0q")
+
+[node name="Recorte" type="Panel" parent="Libro/Hojas/PaginaIzquierda/Contenido/Marco" unique_id=769664335]
+clip_contents = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_iimij")
+
+[node name="Lamina" type="TextureRect" parent="Libro/Hojas/PaginaIzquierda/Contenido/Marco/Recorte" unique_id=366437965]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("7_i74ub")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Sombra" type="TextureRect" parent="Libro/Hojas/PaginaIzquierda/Contenido/Marco/Recorte" unique_id=573767960]
+texture_filter = 2
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_txh4a")
+expand_mode = 1
+
+[node name="Aura1" type="TextureRect" parent="Libro/Hojas/PaginaIzquierda/Contenido/Marco/Recorte" unique_id=1426673224]
+unique_name_in_owner = true
+texture_filter = 2
+material = SubResource("CanvasItemMaterial_t5f67")
+layout_mode = 0
+anchor_left = 0.44
+anchor_right = 0.62
+anchor_bottom = 0.36
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_ovovs")
+expand_mode = 1
+
+[node name="Aura2" type="TextureRect" parent="Libro/Hojas/PaginaIzquierda/Contenido/Marco/Recorte" unique_id=1669092793]
+unique_name_in_owner = true
+texture_filter = 2
+material = SubResource("CanvasItemMaterial_t5f67")
+layout_mode = 0
+anchor_left = 0.32
+anchor_top = 0.12
+anchor_right = 0.74
+anchor_bottom = 0.62
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_dc1xt")
+expand_mode = 1
+
+[node name="Pie" type="HBoxContainer" parent="Libro/Hojas/PaginaIzquierda/Contenido" unique_id=34021994]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Capitulo" type="Label" parent="Libro/Hojas/PaginaIzquierda/Contenido/Pie" unique_id=490083928]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.23137255, 0.16470589, 0.10980392, 1)
+theme_override_fonts/font = ExtResource("3_vw5nr")
+theme_override_font_sizes/font_size = 20
+text = "El Caballero de la Llama"
+
+[node name="Lamina" type="Label" parent="Libro/Hojas/PaginaIzquierda/Contenido/Pie" unique_id=1694121652]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0.5568628, 0.12156863, 0.10980392, 1)
+theme_override_fonts/font = ExtResource("4_vagmd")
+theme_override_font_sizes/font_size = 10
+text = "LÁM. I"
+
+[node name="Lomo" type="PanelContainer" parent="Libro/Hojas" unique_id=170839736]
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_b658p")
+
+[node name="Costura" type="TextureRect" parent="Libro/Hojas/Lomo" unique_id=1593618984]
+custom_minimum_size = Vector2(2, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("8_ewxhe")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="PaginaDerecha" type="PanelContainer" parent="Libro/Hojas" unique_id=1682865404]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qr5rs")
+
+[node name="Contenido" type="VBoxContainer" parent="Libro/Hojas/PaginaDerecha" unique_id=2100474700]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="Titulo" type="Label" parent="Libro/Hojas/PaginaDerecha/Contenido" unique_id=1862103958]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.23137255, 0.16470589, 0.10980392, 1)
+theme_override_colors/font_shadow_color = Color(0.7882353, 0.6627451, 0.4117647, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("3_vw5nr")
+theme_override_font_sizes/font_size = 40
+text = "RE-HERO"
+horizontal_alignment = 1
+
+[node name="Separador" type="HBoxContainer" parent="Libro/Hojas/PaginaDerecha/Contenido" unique_id=292967123]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="Linea0" type="TextureRect" parent="Libro/Hojas/PaginaDerecha/Contenido/Separador" unique_id=602533804]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("9_gsv35")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Sello" type="Control" parent="Libro/Hojas/PaginaDerecha/Contenido/Separador" unique_id=647981088]
+custom_minimum_size = Vector2(9, 9)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="Borde" type="ColorRect" parent="Libro/Hojas/PaginaDerecha/Contenido/Separador/Sello" unique_id=168904703]
+layout_mode = 0
+offset_left = 0.5
+offset_top = 0.5
+offset_right = 8.5
+offset_bottom = 8.5
+rotation = 0.7853982
+pivot_offset = Vector2(4, 4)
+mouse_filter = 2
+color = Color(0.16470589, 0.11372549, 0.047058824, 1)
+
+[node name="Centro" type="ColorRect" parent="Libro/Hojas/PaginaDerecha/Contenido/Separador/Sello" unique_id=1010187883]
+layout_mode = 0
+offset_left = 1.5
+offset_top = 1.5
+offset_right = 7.5
+offset_bottom = 7.5
+rotation = 0.7853982
+pivot_offset = Vector2(3, 3)
+mouse_filter = 2
+color = Color(0.5411765, 0.4, 0.1254902, 1)
+
+[node name="Linea2" type="TextureRect" parent="Libro/Hojas/PaginaDerecha/Contenido/Separador" unique_id=925511634]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("9_gsv35")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Subtitulo" type="Label" parent="Libro/Hojas/PaginaDerecha/Contenido" unique_id=739246712]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.23137255, 0.16470589, 0.10980392, 1)
+theme_override_fonts/font = ExtResource("10_3dgq4")
+theme_override_font_sizes/font_size = 10
+text = "CRÓNICA DE LA LLAMA"
+horizontal_alignment = 1
+
+[node name="ListaOpciones" type="VBoxContainer" parent="Libro/Hojas/PaginaDerecha/Contenido" unique_id=2122160655]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Opcion0" type="Button" parent="Libro/Hojas/PaginaDerecha/Contenido/ListaOpciones" unique_id=1211841280]
+custom_minimum_size = Vector2(0, 21)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.23137255, 0.16470589, 0.10980392, 1)
+theme_override_colors/font_disabled_color = Color(0.23137255, 0.16470589, 0.10980392, 0.45)
+theme_override_fonts/font = ExtResource("4_vagmd")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_2mk5t")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_x2c38")
+theme_override_styles/hover = SubResource("StyleBoxFlat_x2c38")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_yhghr")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_k0xyn")
+alignment = 0
+metadata/estilo_normal = SubResource("StyleBoxFlat_2mk5t")
+metadata/estilo_sel = SubResource("StyleBoxFlat_x2c38")
+metadata/estilo_deshab = SubResource("StyleBoxFlat_yhghr")
+metadata/estilo_deshab_sel = SubResource("StyleBoxFlat_o6lrq")
+
+[node name="Marca" type="ColorRect" parent="Libro/Hojas/PaginaDerecha/Contenido/ListaOpciones/Opcion0" unique_id=294640613]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 7.0
+offset_right = 15.0
+offset_bottom = 13.0
+rotation = 0.7853982
+pivot_offset = Vector2(3, 3)
+mouse_filter = 2
+color = Color(0.23137255, 0.16470589, 0.10980392, 0.35)
+
+[node name="Pista" type="Label" parent="Libro/Hojas/PaginaDerecha/Contenido/ListaOpciones/Opcion0" unique_id=1096184291]
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -60.0
+offset_right = -8.0
+theme_override_colors/font_color = Color(0.5568628, 0.12156863, 0.10980392, 1)
+theme_override_fonts/font = ExtResource("10_3dgq4")
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Opcion1" type="Button" parent="Libro/Hojas/PaginaDerecha/Contenido/ListaOpciones" unique_id=981786816]
+custom_minimum_size = Vector2(0, 21)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.23137255, 0.16470589, 0.10980392, 1)
+theme_override_colors/font_disabled_color = Color(0.23137255, 0.16470589, 0.10980392, 0.45)
+theme_override_fonts/font = ExtResource("4_vagmd")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_82up4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ftxon")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ftxon")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_rd34o")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_8d7nh")
+alignment = 0
+metadata/estilo_normal = SubResource("StyleBoxFlat_82up4")
+metadata/estilo_sel = SubResource("StyleBoxFlat_ftxon")
+metadata/estilo_deshab = SubResource("StyleBoxFlat_rd34o")
+metadata/estilo_deshab_sel = SubResource("StyleBoxFlat_vtgku")
+
+[node name="Marca" type="ColorRect" parent="Libro/Hojas/PaginaDerecha/Contenido/ListaOpciones/Opcion1" unique_id=2099141115]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 7.0
+offset_right = 15.0
+offset_bottom = 13.0
+rotation = 0.7853982
+pivot_offset = Vector2(3, 3)
+mouse_filter = 2
+color = Color(0.23137255, 0.16470589, 0.10980392, 0.35)
+
+[node name="Pista" type="Label" parent="Libro/Hojas/PaginaDerecha/Contenido/ListaOpciones/Opcion1" unique_id=1941910516]
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -60.0
+offset_right = -8.0
+theme_override_colors/font_color = Color(0.5568628, 0.12156863, 0.10980392, 1)
+theme_override_fonts/font = ExtResource("10_3dgq4")
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Opcion2" type="Button" parent="Libro/Hojas/PaginaDerecha/Contenido/ListaOpciones" unique_id=1235484011]
+custom_minimum_size = Vector2(0, 21)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.23137255, 0.16470589, 0.10980392, 1)
+theme_override_colors/font_disabled_color = Color(0.23137255, 0.16470589, 0.10980392, 0.45)
+theme_override_fonts/font = ExtResource("4_vagmd")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_25ifu")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_3vqfa")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3vqfa")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_m2bca")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_l8vny")
+alignment = 0
+metadata/estilo_normal = SubResource("StyleBoxFlat_25ifu")
+metadata/estilo_sel = SubResource("StyleBoxFlat_3vqfa")
+metadata/estilo_deshab = SubResource("StyleBoxFlat_m2bca")
+metadata/estilo_deshab_sel = SubResource("StyleBoxFlat_i6cig")
+
+[node name="Marca" type="ColorRect" parent="Libro/Hojas/PaginaDerecha/Contenido/ListaOpciones/Opcion2" unique_id=1809217226]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 7.0
+offset_right = 15.0
+offset_bottom = 13.0
+rotation = 0.7853982
+pivot_offset = Vector2(3, 3)
+mouse_filter = 2
+color = Color(0.23137255, 0.16470589, 0.10980392, 0.35)
+
+[node name="Pista" type="Label" parent="Libro/Hojas/PaginaDerecha/Contenido/ListaOpciones/Opcion2" unique_id=112401631]
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -60.0
+offset_right = -8.0
+theme_override_colors/font_color = Color(0.5568628, 0.12156863, 0.10980392, 1)
+theme_override_fonts/font = ExtResource("10_3dgq4")
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Opcion3" type="Button" parent="Libro/Hojas/PaginaDerecha/Contenido/ListaOpciones" unique_id=74202886]
+custom_minimum_size = Vector2(0, 21)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.23137255, 0.16470589, 0.10980392, 1)
+theme_override_colors/font_disabled_color = Color(0.23137255, 0.16470589, 0.10980392, 0.45)
+theme_override_fonts/font = ExtResource("4_vagmd")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_qdfyn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gp8vc")
+theme_override_styles/hover = SubResource("StyleBoxFlat_gp8vc")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_nknoq")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_ceqn7")
+alignment = 0
+metadata/estilo_normal = SubResource("StyleBoxFlat_qdfyn")
+metadata/estilo_sel = SubResource("StyleBoxFlat_gp8vc")
+metadata/estilo_deshab = SubResource("StyleBoxFlat_nknoq")
+metadata/estilo_deshab_sel = SubResource("StyleBoxFlat_1gyn8")
+
+[node name="Marca" type="ColorRect" parent="Libro/Hojas/PaginaDerecha/Contenido/ListaOpciones/Opcion3" unique_id=1720627633]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 7.0
+offset_right = 15.0
+offset_bottom = 13.0
+rotation = 0.7853982
+pivot_offset = Vector2(3, 3)
+mouse_filter = 2
+color = Color(0.23137255, 0.16470589, 0.10980392, 0.35)
+
+[node name="Pista" type="Label" parent="Libro/Hojas/PaginaDerecha/Contenido/ListaOpciones/Opcion3" unique_id=1775708725]
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -60.0
+offset_right = -8.0
+theme_override_colors/font_color = Color(0.5568628, 0.12156863, 0.10980392, 1)
+theme_override_fonts/font = ExtResource("10_3dgq4")
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="PanelOpciones" type="VBoxContainer" parent="Libro/Hojas/PaginaDerecha/Contenido" unique_id=1095840512]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="EtiquetaSliderGeneral" type="Label" parent="Libro/Hojas/PaginaDerecha/Contenido/PanelOpciones" unique_id=565399694]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.23137255, 0.16470589, 0.10980392, 1)
+theme_override_fonts/font = ExtResource("4_vagmd")
+theme_override_font_sizes/font_size = 10
+text = "VOLUMEN GENERAL"
+
+[node name="SliderGeneral" type="HSlider" parent="Libro/Hojas/PaginaDerecha/Contenido/PanelOpciones" unique_id=1311463814]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+theme_override_icons/grabber = ExtResource("11_cqu34")
+theme_override_icons/grabber_highlight = ExtResource("12_g0lyx")
+theme_override_styles/slider = SubResource("StyleBoxFlat_qoa2s")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_drxnx")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_26oav")
+max_value = 1.0
+step = 0.05
+
+[node name="EtiquetaSliderMusica" type="Label" parent="Libro/Hojas/PaginaDerecha/Contenido/PanelOpciones" unique_id=1591044202]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.23137255, 0.16470589, 0.10980392, 1)
+theme_override_fonts/font = ExtResource("4_vagmd")
+theme_override_font_sizes/font_size = 10
+text = "MÚSICA"
+
+[node name="SliderMusica" type="HSlider" parent="Libro/Hojas/PaginaDerecha/Contenido/PanelOpciones" unique_id=2008226842]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+theme_override_icons/grabber = ExtResource("11_cqu34")
+theme_override_icons/grabber_highlight = ExtResource("12_g0lyx")
+theme_override_styles/slider = SubResource("StyleBoxFlat_y7i0m")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_63sw0")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_6m3e6")
+max_value = 1.0
+step = 0.05
+
+[node name="BotonVolver" type="Button" parent="Libro/Hojas/PaginaDerecha/Contenido/PanelOpciones" unique_id=1329458917]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 21)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96862745, 0.9254902, 0.8235294, 1)
+theme_override_colors/font_focus_color = Color(0.96862745, 0.9254902, 0.8235294, 1)
+theme_override_colors/font_pressed_color = Color(0.96862745, 0.9254902, 0.8235294, 1)
+theme_override_colors/font_hover_color = Color(0.96862745, 0.9254902, 0.8235294, 1)
+theme_override_fonts/font = ExtResource("4_vagmd")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_ux0we")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ux0we")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ux0we")
+theme_override_styles/focus = SubResource("StyleBoxFlat_jfp7a")
+text = "VOLVER"
+
+[node name="Espacio" type="Control" parent="Libro/Hojas/PaginaDerecha/Contenido" unique_id=1495787637]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="CajaDialogo" type="PanelContainer" parent="Libro/Hojas/PaginaDerecha/Contenido" unique_id=1376475932]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_u47n1")
+
+[node name="Dialogo" type="Label" parent="Libro/Hojas/PaginaDerecha/Contenido/CajaDialogo" unique_id=1891424479]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.23137255, 0.16470589, 0.10980392, 1)
+theme_override_fonts/font = ExtResource("10_3dgq4")
+theme_override_font_sizes/font_size = 10
+autowrap_mode = 3
+
+[node name="CintaRoja" type="Node2D" parent="Libro" unique_id=1878850462]
+unique_name_in_owner = true
+position = Vector2(-3, -9)
+
+[node name="Contorno" type="Polygon2D" parent="Libro/CintaRoja" unique_id=974241669]
+color = Color(0.105882354, 0.05490196, 0.03137255, 1)
+polygon = PackedVector2Array(-1.5, -1.5, 11.5, -1.5, 11.5, 75.3, 5, 83.5, -1.5, 75.3)
+
+[node name="Relleno" type="Polygon2D" parent="Libro/CintaRoja" unique_id=926736956]
+color = Color(0.64705884, 0.16470589, 0.16470589, 1)
+polygon = PackedVector2Array(0, 0, 10, 0, 10, 73.8, 5, 82, 0, 73.8)
+
+[node name="Sombra" type="Polygon2D" parent="Libro/CintaRoja" unique_id=452221522]
+color = Color(0, 0, 0, 0.22)
+polygon = PackedVector2Array(7, 0, 10, 0, 10, 73.8, 7, 72.16)
+
+[node name="AnclaCinta" type="Control" parent="Libro" unique_id=2006769351]
+anchors_preset = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -26.0
+offset_right = -26.0
+mouse_filter = 2
+
+[node name="CintaDorada" type="Node2D" parent="Libro/AnclaCinta" unique_id=421009405]
+unique_name_in_owner = true
+position = Vector2(0, -9)
+
+[node name="Contorno" type="Polygon2D" parent="Libro/AnclaCinta/CintaDorada" unique_id=2088586106]
+color = Color(0.105882354, 0.05490196, 0.03137255, 1)
+polygon = PackedVector2Array(-1.5, -1.5, 9.5, -1.5, 9.5, 57.3, 4, 63.5, -1.5, 57.3)
+
+[node name="Relleno" type="Polygon2D" parent="Libro/AnclaCinta/CintaDorada" unique_id=1937078112]
+color = Color(0.8784314, 0.7019608, 0.2901961, 1)
+polygon = PackedVector2Array(0, 0, 8, 0, 8, 55.8, 4, 62, 0, 55.8)
+
+[node name="Sombra" type="Polygon2D" parent="Libro/AnclaCinta/CintaDorada" unique_id=23989486]
+color = Color(0, 0, 0, 0.22)
+polygon = PackedVector2Array(5, 0, 8, 0, 8, 55.8, 5, 54.56)
+
+[node name="BarraAyuda" type="PanelContainer" parent="." unique_id=1067050986]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -190.0
+offset_top = -26.0
+offset_right = 190.0
+offset_bottom = -8.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bncv5")
+
+[node name="TextoAyuda" type="Label" parent="BarraAyuda" unique_id=384586921]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9490196, 0.89411765, 0.7607843, 1)
+theme_override_fonts/font = ExtResource("4_vagmd")
+theme_override_font_sizes/font_size = 10
+text = "ENTER O CLIC: ABRIR EL TOMO"
+horizontal_alignment = 1
+
+[node name="Vineta" type="TextureRect" parent="." unique_id=1978614286]
+texture_filter = 2
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_ldvwp")
+expand_mode = 1

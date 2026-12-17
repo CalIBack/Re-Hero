@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://Escenas/Plataformero/Enemigos/enemigo.tscn" id="1_base"]
+[ext_resource type="SpriteFrames" path="res://Escenas/Combate/Esqueleto/esqueleto_sprite_frames.tres" id="2_frames"]
+[ext_resource type="SpriteFrames" path="res://Escenas/Combate/Esqueleto/esqueleto_combate_frames.tres" id="3_frames_combate"]
+
+[node name="Esqueleto" instance=ExtResource("1_base")]
+frames_combate = ExtResource("3_frames_combate")
+kit_combate = "esqueleto"
+velocidad_persecucion = 62.0
+velocidad_vuelta = 38.0
+tiempo_alerta = 0.3
+tamano_zona_deteccion = Vector2(140, 40)
+
+[node name="Sprite2D" parent="." index="1"]
+sprite_frames = ExtResource("2_frames")

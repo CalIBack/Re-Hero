@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://7nn1j1xnaui2"]
 
-[ext_resource type="Texture2D" uid="uid://c7w58qheto624" path="res://Sprites/Herrero.png" id="1_dyyt6"]
+[ext_resource type="Texture2D" uid="uid://c7w58qheto624" path="res://Sprites/Plataformero/Herrero.png" id="1_dyyt6"]
 [ext_resource type="Script" uid="uid://cdl8wc0pxiq4r" path="res://Escenas/Plataformero/Interactivos/Herrero/herrero.gd" id="1_o677e"]
+[ext_resource type="SpriteFrames" path="res://Escenas/Plataformero/Interactivos/Herrero/herrero_frames.tres" id="2_martillo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_orvxw"]
 size = Vector2(152, 92)
@@ -15,6 +16,12 @@ script = ExtResource("1_o677e")
 position = Vector2(-3.9339066e-06, 1.9999995)
 scale = Vector2(1.0133333, 1.0109891)
 texture = ExtResource("1_dyyt6")
+
+[node name="Herrero" type="AnimatedSprite2D" parent="Sprite2D"]
+position = Vector2(-30, 29.5)
+sprite_frames = ExtResource("2_martillo")
+animation = &"Martillar"
+autoplay = "Martillar"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=579615580]
 position = Vector2(0, 2)

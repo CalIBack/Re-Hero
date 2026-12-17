@@ -26,7 +26,8 @@ func _physics_process(_delta: float) -> void:
 			if not heroe:
 				continue
 
-			if heroe.get("estado_atacando") == true and heroe.anim.frame == 4:
+			# Con cuerpo de arquero no hay espadazo: rompen las flechas (ver flecha.gd).
+			if heroe.get("estado_atacando") == true and heroe.anim.frame == 4 and not heroe.get("ataca_a_distancia"):
 				if not _golpe_ya_registrado:
 					_golpe_ya_registrado = true
 					_recibir_golpe()
